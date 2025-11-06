@@ -1,36 +1,136 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BuildAR - Next.js Project
 
-## Getting Started
+B2B SaaS platform voor hekwerkbedrijven met 3D & AR visualisatie.
 
-First, run the development server:
+## 🚀 Quick Start
+
+### 1. Installeer Dependencies
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Environment Variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Kopieer `.env.example` naar `.env.local`:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+cp .env.example .env.local
+```
 
-## Learn More
+Vul je Supabase credentials in:
+- `NEXT_PUBLIC_SUPABASE_URL` - Je Supabase project URL
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY` - Je Supabase anon key
+- `SUPABASE_SERVICE_ROLE_KEY` - Je Supabase service role key (server-only!)
 
-To learn more about Next.js, take a look at the following resources:
+### 3. Start Development Server
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+pnpm dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open [http://localhost:3000](http://localhost:3000) in je browser.
 
-## Deploy on Vercel
+## 📁 Project Structuur
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+src/
+├── app/
+│   ├── (auth)/              # Authentication routes (login)
+│   ├── (dashboard)/         # Protected dashboard routes
+│   ├── api/                 # API routes
+│   ├── globals.css          # Global styles
+│   ├── layout.tsx           # Root layout
+│   └── page.tsx             # Home page
+├── components/
+│   ├── ui/                  # Reusable UI components
+│   ├── auth/                # Auth-specific components
+│   └── dashboard/           # Dashboard components
+├── lib/
+│   ├── supabase/           # Supabase clients & types
+│   └── utils.ts            # Utility functions
+├── hooks/                   # Custom React hooks
+└── middleware.ts           # Auth middleware
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🔐 Authentication
+
+Login credentials (test account):
+- Email: `jan@hekpro.nl`
+- Password: [het wachtwoord dat je in Supabase hebt ingesteld]
+
+## 🛠️ Tech Stack
+
+- **Framework:** Next.js 15 (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **Database:** Supabase (PostgreSQL)
+- **Authentication:** Supabase Auth
+- **UI Components:** Custom components met Radix UI patterns
+
+## 📝 Available Scripts
+
+```bash
+# Development
+pnpm dev
+
+# Build for production
+pnpm build
+
+# Start production server
+pnpm start
+
+# Lint code
+pnpm lint
+
+# Type check
+pnpm type-check
+```
+
+## 🔧 Features
+
+### Implemented ✅
+- [x] Authentication (login/logout)
+- [x] Protected routes
+- [x] Dashboard met statistieken
+- [x] Database queries met RLS
+- [x] Type-safe Supabase client
+- [x] Responsive UI met Tailwind
+
+### Coming Soon 🚧
+- [ ] Projects CRUD
+- [ ] 3D Models library
+- [ ] AR viewer met Three.js
+- [ ] File uploads (R2/S3)
+- [ ] Analytics dashboard
+- [ ] User management
+- [ ] Stripe integration
+
+## 🐛 Troubleshooting
+
+### Database Connection Error
+Check je `.env.local` - zorg dat alle Supabase variabelen correct zijn.
+
+### Authentication Redirect Loop
+Clear je browser cookies en probeer opnieuw in te loggen.
+
+### TypeScript Errors
+Run `pnpm type-check` om alle type errors te zien.
+
+## 📚 Documentation
+
+- [Next.js Docs](https://nextjs.org/docs)
+- [Supabase Docs](https://supabase.com/docs)
+- [Tailwind CSS Docs](https://tailwindcss.com/docs)
+
+## 🎯 Next Steps
+
+1. Test de login functionaliteit
+2. Verken het dashboard
+3. Begin met het bouwen van de Projects CRUD
+4. Voeg 3D model upload toe
+5. Implementeer Three.js AR viewer
+
+---
+
+Made with ❤️ for BuildAR
